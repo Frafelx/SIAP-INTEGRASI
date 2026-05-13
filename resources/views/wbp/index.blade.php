@@ -54,7 +54,11 @@
                         {{ $wbp->code_napi ?? '—' }}
                     </td>
                     <td class="px-6 py-5 font-black text-[#0a2d5a] uppercase italic tracking-wide text-left">
-                        {{ $wbp->nama }}
+                        {{ strtoupper($wbp->nama) }}
+                        @if ($wbp->nama_ayah)
+                            {{ $wbp->jenis_kelamin == 'Wanita' ? 'Binti' : 'Bin' }}
+                            {{ strtoupper($wbp->nama_ayah) }}
+                        @endif
                     </td>
                     <td class="px-6 py-5 text-gray-500 font-bold uppercase text-[11px] text-left">
                         {{ $wbp->nama_ayah ?? '—' }}
@@ -88,7 +92,7 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="6" class="p-32 text-center text-gray-300 font-black uppercase tracking-widest italic">
+                    <td colspan="5" class="p-32 text-center text-gray-300 font-black uppercase tracking-widest italic">
                         Data tidak ditemukan
                     </td>
                 </tr>
@@ -123,26 +127,22 @@
             @endphp
 
             @if ($lastPage <= 5)
-                {{-- Tampilkan semua jika halaman dikit --}}
                 @foreach ($dataWbp->getUrlRange(1, $lastPage) as $page => $url)
                     <a href="{{ $url }}" class="w-10 h-10 flex items-center justify-center rounded-xl font-bold text-xs transition-all {{ $page == $currentPage ? 'bg-[#0a2d5a] text-white shadow-lg shadow-blue-100' : 'bg-white text-gray-400 border border-gray-100 hover:border-[#0a2d5a] hover:text-[#0a2d5a]' }}">
                         {{ $page }}
                     </a>
                 @endforeach
             @else
-                {{-- Logika 3 Awal --}}
                 @foreach ($dataWbp->getUrlRange(1, 3) as $page => $url)
                     <a href="{{ $url }}" class="w-10 h-10 flex items-center justify-center rounded-xl font-bold text-xs transition-all {{ $page == $currentPage ? 'bg-[#0a2d5a] text-white shadow-lg shadow-blue-100' : 'bg-white text-gray-400 border border-gray-100 hover:border-[#0a2d5a] hover:text-[#0a2d5a]' }}">
                         {{ $page }}
                     </a>
                 @endforeach
 
-                {{-- Ellipsis Depan --}}
                 @if ($currentPage > 5)
                     <span class="w-8 h-10 flex items-center justify-center text-gray-300 font-black tracking-widest">...</span>
                 @endif
 
-                {{-- Halaman Aktif di Tengah --}}
                 @if ($currentPage > 3 && $currentPage < $lastPage - 2)
                     @if ($currentPage > 4)
                         <a href="{{ $dataWbp->url($currentPage) }}" class="w-10 h-10 flex items-center justify-center rounded-xl bg-[#0a2d5a] text-white font-bold text-xs shadow-lg shadow-blue-100">
@@ -151,12 +151,10 @@
                     @endif
                 @endif
 
-                {{-- Ellipsis Belakang --}}
                 @if ($currentPage < $lastPage - 4)
                     <span class="w-8 h-10 flex items-center justify-center text-gray-300 font-black tracking-widest">...</span>
                 @endif
 
-                {{-- 3 Halaman Akhir --}}
                 @foreach ($dataWbp->getUrlRange($lastPage - 2, $lastPage) as $page => $url)
                     <a href="{{ $url }}" class="w-10 h-10 flex items-center justify-center rounded-xl font-bold text-xs transition-all {{ $page == $currentPage ? 'bg-[#0a2d5a] text-white shadow-lg shadow-blue-100' : 'bg-white text-gray-400 border border-gray-100 hover:border-[#0a2d5a] hover:text-[#0a2d5a]' }}">
                         {{ $page }}

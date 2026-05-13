@@ -268,10 +268,13 @@ class LayananController extends Controller
     public function wbpIndex(Request $request)
     {
         $search = $request->input('search');
-        $query = DB::connection('sipirman')->table('tahanan')->select('id', 'code_napi', 'nama', 'nama_ayah', 'jenis_kelamin');
+        $query = DB::connection('sipirman')->table('tahanan')
+            ->select('id', 'code_napi', 'nama', 'nama_ayah', 'jenis_kelamin'); // nama_ayah & jenis_kelamin wajib ada
         if ($search) {
             $query->where(function($q) use ($search) {
-                $q->where('nama', 'LIKE', "%{$search}%")->orWhere('code_napi', 'LIKE', "%{$search}%");
+                $q->where('nama', 'LIKE', "%{$search}%")
+                  ->orWhere('code_napi', 'LIKE', "%{$search}%")
+                  ->orWhere('nama_ayah', 'LIKE', "%{$search}%"); // search nama ayah juga
             });
         }
         $dataWbp = $query->orderBy('nama', 'asc')->paginate(20)->withQueryString();

@@ -61,29 +61,39 @@
                         {{ $p->hp }}
                     </td>
                     
+                    <!-- FOTO DIRI -->
                     <td class="px-6 py-5 text-center">
                         @if($p->foto)
-                            <button onclick="previewImage('{{ asset('storage/' . $p->foto) }}', 'Foto Diri - {{ $p->nama }}')" class="group relative inline-block">
-                                <div class="w-12 h-12 rounded-xl overflow-hidden border-2 border-green-100 group-hover:border-green-500 transition-all shadow-sm">
-                                    <img src="{{ asset('storage/' . $p->foto) }}" class="w-full h-full object-cover">
+                            <!-- URL diperbaiki dengan menambahkan folder foto_diri/ -->
+                            <button onclick="previewImage('{{ asset('storage/foto_diri/' . $p->foto) }}', 'Foto Diri - {{ $p->nama }}')" class="group relative flex items-center justify-center w-14 h-14 mx-auto rounded-2xl overflow-hidden border-2 border-gray-100 hover:border-blue-400 transition-all shadow-sm">
+                                <img src="{{ asset('storage/foto_diri/' . $p->foto) }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <!-- Efek Overlay Premium saat Hover -->
+                                <div class="absolute inset-0 bg-[#0a2d5a]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                                    <i class="fas fa-eye text-white text-lg drop-shadow-md"></i>
                                 </div>
-                                <div class="absolute -bottom-1 -right-1 bg-green-500 text-white text-[7px] px-1.5 py-0.5 rounded-lg border border-white font-black uppercase">View</div>
                             </button>
                         @else
-                            <span class="text-gray-300 italic text-[10px] font-bold">Kosong</span>
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center">
+                                <i class="fas fa-user text-gray-300"></i>
+                            </div>
                         @endif
                     </td>
 
+                    <!-- FOTO KTP -->
                     <td class="px-6 py-5 text-center border-l border-gray-50">
                         @if($p->foto_ktp)
-                            <button onclick="previewImage('{{ asset('storage/' . $p->foto_ktp) }}', 'Foto KTP - {{ $p->nama }}')" class="group relative inline-block">
-                                <div class="w-12 h-12 rounded-xl overflow-hidden border-2 border-blue-100 group-hover:border-blue-500 transition-all shadow-sm">
-                                    <img src="{{ asset('storage/' . $p->foto_ktp) }}" class="w-full h-full object-cover text-[8px]">
+                            <!-- URL diperbaiki dengan menambahkan folder foto_ktp/ -->
+                            <button onclick="previewImage('{{ asset('storage/foto_ktp/' . $p->foto_ktp) }}', 'Foto KTP - {{ $p->nama }}')" class="group relative flex items-center justify-center w-20 h-14 mx-auto rounded-2xl overflow-hidden border-2 border-gray-100 hover:border-blue-400 transition-all shadow-sm">
+                                <img src="{{ asset('storage/foto_ktp/' . $p->foto_ktp) }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <!-- Efek Overlay Premium saat Hover -->
+                                <div class="absolute inset-0 bg-[#0a2d5a]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                                    <i class="fas fa-id-card text-white text-xl drop-shadow-md"></i>
                                 </div>
-                                <div class="absolute -bottom-1 -right-1 bg-blue-500 text-white text-[7px] px-1.5 py-0.5 rounded-lg border border-white font-black uppercase">View</div>
                             </button>
                         @else
-                            <span class="text-gray-300 italic text-[10px] font-bold">Kosong</span>
+                            <div class="w-20 h-14 mx-auto rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center">
+                                <i class="fas fa-id-card text-gray-300"></i>
+                            </div>
                         @endif
                     </td>
 
